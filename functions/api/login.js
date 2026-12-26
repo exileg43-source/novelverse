@@ -1,0 +1,2 @@
+import { makeToken, json } from './_utils.js';
+export async function onRequestPost({request,env}){if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET)return json({error:'Admin environment is not configured'},503);let body;try{body=await request.json()}catch{return json({error:'Invalid request'},400)}if(typeof body.password!=='string'||body.password!==env.ADMIN_PASSWORD)return json({error:'Invalid password'},401);return json({token:await makeToken(env.SESSION_SECRET)})}
