@@ -1,3 +1,8 @@
 name = "novelverse"
 compatibility_date = "2025-03-01"
 pages_build_output_dir = "./"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "novelverse-db"
+database_id = "b58e8176-ccc5-40e0-b862-f327bd14cf12"
